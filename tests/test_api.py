@@ -10,6 +10,7 @@ def client(tmp_path, monkeypatch):
     # Use an isolated temporary SQLite database
     db_path = tmp_path / "test_ticketrouter.db"
     monkeypatch.setenv("TICKETROUTER_DB", str(db_path))
+    monkeypatch.setenv("TICKETROUTER_TESTING", "1")
 
     from app.database import init_db
     init_db()
